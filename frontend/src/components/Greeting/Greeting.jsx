@@ -6,22 +6,23 @@ export default function Greeting() {
   return (
     <section className='greeting'>
             <div className='greeting__text'>
-              <h2>¡Bienvenido a mi portafolio!</h2>
-              <p>Explora mis proyectos y habilidades.</p>
-              <p>No dudes en contactarme para cualquier consulta.</p>
+              <p className='greeting__hello'>Hola, soy</p>
+              <h1 className='greeting__name'>Jefersson Velásquez</h1>
+              <p className='greeting__role'>Data Analyst · Power BI · Python · SQL</p>
+              <p className='greeting__summary'>Ingeniero Electrónico y Especialista en Inteligencia Artificial.</p>
             </div>
-            <section class="button-container greeting__links">
+            <section className="button-container greeting__links">
               <button>
-                <span class="text"><a href="https://jeferssonvm97.com/Curriculum/2024-08-22_Curriculum.pdf">Curriculum</a></span>
-                <span class="line -right"></span>
-                <span class="line -top"></span>
-                <span class="line -left"></span>
-                <span class="line -bottom"></span>
+                <span className="text"><a href="/hoja-de-vida.pdf" target="_blank" rel="noreferrer">Hoja de vida</a></span>
+                <span className="line -right"></span>
+                <span className="line -top"></span>
+                <span className="line -left"></span>
+                <span className="line -bottom"></span>
               </button>
             </section>
 
         <picture className='greeting__img'>
-            <img src="https://img-database.jeferssonvm97.com/img_projects/1jeferssonSn.png" alt="Foto Personal" loading="lazy"/>
+            <img src="/img/foto-perfil.png" alt="Foto Personal" loading="lazy"/>
         </picture>
     </section>
   )

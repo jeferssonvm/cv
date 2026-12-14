@@ -22,7 +22,7 @@ export default function Header() {
           <>
             <picture className='personal_logo'>
               <img
-                src="https://img-database.jeferssonvm97.com/img_projects/Logo/jvm_logo-gris.png"
+                src="/img/logo.svg"
                 alt="Logo"
               />
             </picture>
@@ -35,7 +35,7 @@ export default function Header() {
             <picture className='container-logo'>
               <IoClose className='icon__menu icon__menu--close' onClick={() => setIsOpen(false)} />
             </picture>
-            <NavHeader />
+            <NavHeader onNavigate={() => setIsOpen(false)} />
           </div>
         )}
       </header>
@@ -48,7 +48,7 @@ export default function Header() {
       <picture className='container-logo'>
         <img
           className='logo'
-          src="https://img-database.jeferssonvm97.com/img_projects/Logo/jvm_logo-gris.png"
+          src="/img/logo.svg"
           alt="Logo"
         />
       </picture>
@@ -60,7 +60,7 @@ export default function Header() {
 
     // <header className='header'>
     //   <picture className='container-logo'>
-    //     <img className='logo' src="https://img-database.jeferssonvm97.com/img_projects/Logo/jvm_logo-gris.png" alt="Logo"  />
+    //     <img className='logo' src="/img/logo.svg" alt="Logo"  />
     //   </picture>
     //   <NavHeader></NavHeader>
     // </header>

@@ -36,8 +36,12 @@
   transition: width 0.3s ease;
 }
 
-.nav-header ul li a:hover::after {
+.nav-header ul li a:hover::after,
+.nav-header ul li a.is-active::after {
   width: 100%;
+}
+.nav-header ul li a.is-active {
+  color: var(--color-text);
 }
 
 

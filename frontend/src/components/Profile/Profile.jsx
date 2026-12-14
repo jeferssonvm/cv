@@ -6,7 +6,9 @@ import Projects from '../Projects/Projects';
 import Contact from '../Contact/Contact';
 import Jobs from '../Jobs/Jobs';
 import './Profile.css';
+import useReveal from '../../hooks/useReveal';
 export default function Profile() {
+  useReveal();
   return (
     <div className='cv-profile'>
         <Greeting/>

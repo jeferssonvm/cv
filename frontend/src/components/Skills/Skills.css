@@ -12,65 +12,98 @@
 
 }
 .skills__group{
+    max-width: 900px;
+    margin: 0 auto 32px;
     .skills__group-title{
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--color-secondary);
         text-align: center;
+        margin: 36px 0 18px;
     }
-    .skills__group-title{
-        font-size: 2.0rem;
-        margin: 20px 0;
-    }
-    .skills__category-title{
-        font-size: 1.6rem;
-        margin: 26px 0;
-        }
     .skills__icons{
-        margin: 15px 0;
+        list-style: none;
+        padding: 0;
+        margin: 0;
         display: flex;
         flex-wrap: wrap;
-        justify-content: space-around;
-        svg{
-            /* color: #FFFCF2; */
-            font-size: 4.0rem;
-        }
-    
+        justify-content: center;
+        gap: 22px 8px;
+    }
 }
+
+/* Cada skill: ícono arriba y nombre abajo */
+.skill{
+    width: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    svg{
+        width: 3.6rem;
+        height: 3.6rem;
+        flex-shrink: 0;
+        transition: fill 0.2s, color 0.2s, transform 0.2s;
+    }
+    &:hover svg{
+        transform: translateY(-2px);
+    }
+}
+.skill__name{
+    font-size: 1.3rem;
+    color: var(--color-secondary);
+    text-align: center;
+    white-space: nowrap;
 }
 
 /* Hover por tecnología */
-.icon.python:hover {
+.icon.python:hover svg {
   fill: #3776AB;
 }
 
-.icon.sql:hover {
-  fill: #00618A;
+.icon.sql:hover svg {
+  fill: #4FA3D1;
 }
 
-.icon.javascript:hover {
+.icon.javascript:hover svg {
   fill: #F7DF1E;
 }
 
-.icon.html:hover {
+.icon.html:hover svg {
   fill: #E34C26;
 }
 
-.icon.css:hover {
+.icon.css:hover svg {
   fill: #264de4;
 }
 
-.icon.pandas:hover {
-  fill: #150458;
+.icon.pandas:hover svg {
+  fill: #9B8CF0;
 }
 
-.icon.numpy:hover {
-  fill: #013243;
+.icon.numpy:hover svg {
+  fill: #4DABCF;
 }
 
-.icon.excel:hover {
+.icon.excel:hover svg {
   fill: #217346;
 }
-.icon.scikit:hover {
+.icon.scikit:hover svg {
   fill: #f7931e;
 }
-.icon.react:hover {
+.icon.react:hover svg {
   fill: #61DBFB; 
+}
+
+.icon.powerbi:hover svg {
+  color: #F2C811;
+}
+.icon.jupyter:hover svg {
+  fill: #F37626;
+}
+.icon.n8n:hover svg {
+  fill: #EA4B71;
+}
+.icon.git:hover svg {
+  fill: #F05032;
 }

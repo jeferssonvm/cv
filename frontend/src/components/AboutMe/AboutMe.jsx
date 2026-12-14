@@ -2,8 +2,8 @@ import React from 'react'
 import './AboutMe.css'
 export default function AboutMe() {
   return (
-    <section className='aboutMe' id='aboutMe'>
-      <h2 className='aboutMe--title'>Acerca de mi</h2>
+    <section className='aboutMe reveal' id='aboutMe'>
+      <h2 className='aboutMe--title'>Acerca de mí</h2>
       <p className='aboutme--text'>
         Soy una persona profundamente curiosa y autodidacta, con una pasión creciente por el análisis de datos. 
         A lo largo de mi trayectoria, he explorado diversas áreas tecnológicas por iniciativa propia, incluyendo 

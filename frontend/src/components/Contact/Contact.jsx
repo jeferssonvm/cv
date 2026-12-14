@@ -4,7 +4,7 @@ import { FaLinkedin } from "react-icons/fa";
 
 export default function Contact() {
   return (
-    <footer className='footer' id='contact'>
+    <footer className='footer reveal' id='contact'>
       <section >
         <h2 className='footer--title'>Jeferssonvm</h2>
       </section>

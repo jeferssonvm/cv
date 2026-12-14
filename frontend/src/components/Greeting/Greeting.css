@@ -4,8 +4,34 @@
   gap: 20px; /* Space between grid items */
   padding: 20px; /* Padding around the entire section */
 }
-.greeting__text h2 {
-  margin: 10px 0; /* Space below the h2 element */
+.greeting {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+/* Texto de presentación */
+.greeting__hello {
+  color: var(--color-secondary);
+  font-size: 1.8rem;
+}
+.greeting__name {
+  margin: 4px 0 10px;
+  font-size: clamp(3.2rem, 6vw, 4.6rem);
+  line-height: 1.1;
+}
+.greeting__role {
+  color: var(--color-accent);
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.greeting__summary {
+  margin-top: 12px;
+  color: var(--color-secondary);
+}
+.greeting .greeting__links {
+  padding: 0;
+  margin-left: -2.3rem; /* Compensa el relleno y el borde internos del botón */
 }
 
 /* --- Mobile Layout (Image then Text then Links) --- */
@@ -27,7 +53,13 @@
     grid-area: text;
     text-align: center; /* Center the text content on mobile for better readability */
   }
+  .greeting__role {
+    font-size: 1.5rem;
+  }
 
+  .greeting .greeting__links {
+    margin-left: 0;
+  }
   .greeting__links {
     grid-area: links;
     display: flex; /* Use flexbox to easily center the link horizontally */
@@ -42,7 +74,9 @@
     grid-template-areas:
       "text image"  /* Row 1: Text on the left, Image on the right */
       "links image"; /* Row 2: Links below text on the left, Image continues on the right */
-    align-items: center; /* Vertically align content in the center of the grid rows */
+    align-items: end; /* El texto queda pegado al botón */
+    align-content: center;
+    column-gap: 40px;
     max-width: 1200px; /* Optional: Constrain the maximum width for better presentation */
     margin: 0 auto; /* Optional: Center the entire grid section on larger screens */
   }
@@ -55,7 +89,8 @@
 
   .greeting__links {
     grid-area: links;
-    justify-self: center; /* Align the 'Curricul pdf' link to the start (left) of its grid area */
+    justify-self: start; /* Botón alineado a la izquierda, bajo el texto */
+    align-self: start;
   }
 
   .greeting__img {
@@ -65,18 +100,32 @@
 
 /* --- General Styling for Visuals --- */
 
-/* Ensures the image scales within its container and maintains aspect ratio */
-.greeting__img img {
-  max-width: 100%;
+/* Foto recortada en círculo con borde del color de acento */
+.greeting__img {
   justify-self: center;
-  height: auto;
+  align-self: center;
+  width: min(240px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--color-accent);
+  background-color: var(--color-secondary); /* Fondo claro: la foto no tiene fondo y la camisa negra se perdería */
+  box-shadow: 0 0 0 6px var(--color-background), 0 0 0 7px var(--color-tertiary);
+}
+
+.greeting__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12); /* Acerca un poco para recortar pared */
+  transform-origin: 50% 35%; /* Centra el acercamiento en la cara */
   display: block; /* Removes extra space below the image */
 }
 
 /* Basic styling for the link to make it look like a button */
 .greeting__links a {
   display: inline-block;
-  padding: 10px 20px;
+  padding: 10px 0; /* Sin relleno lateral: el texto queda alineado con la línea */
   color: white; /* Text color */
   text-decoration: none; /* Remove underline */
   border-radius: 5px; /* Slightly rounded corners */

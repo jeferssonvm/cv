@@ -14,6 +14,8 @@
   --color-secondary: #CCC5B9;    /* Colores secundarios (grises) */
   --color-tertiary: #403D39;     /* Alternativo para secciones */
   --color-accent: #EB5E28;       /* Color acento para botones, links, etc */
+  --color-page: #1A1917;         /* Fondo de los lados en pantallas anchas */
+  color-scheme: dark;            /* Barras y controles del navegador en oscuro */
 }
 *{
   font-family: "Montserrat", sans-serif;
@@ -27,15 +29,20 @@ html{
 
 .root{
  max-width: 938px;
+ min-height: 100vh;
  margin: 0 auto;
  background-color: var(--color-background);
+ box-shadow: 0 0 40px rgba(0, 0, 0, 0.35); /* Separa suavemente la columna del fondo */
 }
 p, button, a,div{
   font-weight: normal;
   font-size: 1.6rem; /* Tamaño de fuente base */
 }
+html, body {
+  background-color: var(--color-page); /* Sin esto, los lados quedan en blanco */
+  min-height: 100%;
+}
 body {
-  
   color: var(--color-text); /* Aplica a todo el texto por defecto */
   margin: 0;
   padding: 0;
@@ -60,4 +67,39 @@ h5 {
 }
 h6 {
   font-size: 1.6rem; /* Tamaño de fuente para h6 */
+}
+
+/* --- Animaciones --- */
+
+/* Aparición al hacer scroll (la clase is-visible la pone hooks/useReveal.js) */
+.reveal {
+  opacity: 0;
+  translate: 0 20px;
+  transition:
+    opacity 0.6s ease var(--delay, 0ms),
+    translate 0.6s ease var(--delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Desplazamiento suave al usar el menú; deja espacio para el encabezado fijo */
+html {
+  scroll-behavior: smooth;
+}
+section[id], footer[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Quien pidió reducir movimiento en su sistema no ve animaciones */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
 }
