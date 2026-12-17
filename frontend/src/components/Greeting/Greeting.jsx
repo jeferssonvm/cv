@@ -7,7 +7,7 @@ export default function Greeting() {
     <section className='greeting'>
             <div className='greeting__text'>
               <p className='greeting__hello'>Hola, soy</p>
-              <h1 className='greeting__name'>Jefersson Velásquez</h1>
+              <h1 className='greeting__name'>Jefersson Velasquez</h1>
               <p className='greeting__role'>Data Analyst · Power BI · Python · SQL</p>
               <p className='greeting__summary'>Ingeniero Electrónico y Especialista en Inteligencia Artificial.</p>
             </div>
